@@ -7,7 +7,7 @@
 --  Skrip ini:
 --   1. Membuat 2 akun login di Supabase Auth (atau memperbarui jika sudah ada)
 --        admin   : admin@pln.co.id  / admin123   → role 'admin'
---        viewer  : viewer@pln123    / viewer123  → role 'viewer'
+--        viewer  : viewer@pln.co.id / viewer123  → role 'viewer'
 --      Role disimpan di app_metadata.role (tidak bisa diubah sendiri oleh user).
 --   2. Membuat fungsi public.app_role() untuk membaca role dari JWT.
 --   3. Mengunci tabel/view dashboard:
@@ -64,7 +64,7 @@ end;
 $$;
 
 select pg_temp.upsert_dashboard_user('admin@pln.co.id', 'admin123',  'admin');
-select pg_temp.upsert_dashboard_user('viewer@pln123',   'viewer123', 'viewer');
+select pg_temp.upsert_dashboard_user('viewer@pln.co.id',  'viewer123', 'viewer');
 
 
 -- ---------------------------------------------------------------------
@@ -148,5 +148,5 @@ $$;
 -- ---------------------------------------------------------------------
 -- Cek hasil:
 --   select email, raw_app_meta_data ->> 'role' as role from auth.users
---    where email in ('admin@pln.co.id', 'viewer@pln123');
+--    where email in ('admin@pln.co.id', 'viewer@pln.co.id');
 -- ---------------------------------------------------------------------

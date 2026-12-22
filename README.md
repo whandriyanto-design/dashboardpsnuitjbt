@@ -20,7 +20,7 @@ role disimpan di `app_metadata.role` user Supabase.
 | Role | Username | Password | Hak akses |
 |---|---|---|---|
 | Admin | `admin@pln.co.id` | `admin123` | Lihat dashboard, tombol *Muat ulang data*, *Unduh CSV*; di database boleh baca + tulis |
-| Viewer | `viewer@pln123` | `viewer123` | Lihat dashboard saja (read-only) |
+| Viewer | `viewer@pln.co.id` | `viewer123` | Lihat dashboard saja (read-only) |
 
 ## Setup Supabase (sekali saja)
 
