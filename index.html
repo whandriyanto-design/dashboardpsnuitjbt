@@ -211,7 +211,75 @@
   .top-meta button.logout{ background:rgba(214,72,60,0.85); border-color:rgba(255,255,255,0.3); }
   .top-meta button.logout:hover{ background:#D6483C; }
   [data-role-only]{ display:none !important; }
-  body.role-admin [data-role-only="admin"]{ display:inline-block !important; }
+  body.role-admin [data-role-only="admin"]{ display:revert !important; }
+
+  /* ---------- ISSUE UPDATE (khusus admin) ---------- */
+  body.role-admin table{ min-width:1560px; }
+  td.issue-col{ width:220px; min-width:220px; }
+  .issue-card{
+    display:flex; flex-direction:column; gap:3px; width:100%; text-align:left; cursor:pointer;
+    background:#FFFBEF; border:1px solid #F2D58A; border-left:3px solid var(--yellow-deep); border-radius:8px;
+    padding:8px 10px; font-family:'Inter',sans-serif; transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .issue-card:hover{ box-shadow:0 4px 12px rgba(15,40,60,0.12); transform:translateY(-1px); }
+  .issue-card.empty{ background:#F7FAFC; border-color:var(--border); border-left-color:#C5D0D8; }
+  .issue-card-title{ font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; color:#8A5A00; display:flex; align-items:center; gap:6px; }
+  .issue-card.empty .issue-card-title{ color:var(--text-mute); }
+  .issue-count{ background:var(--yellow-deep); color:#fff; border-radius:10px; padding:0 6px; font-size:9.5px; }
+  .issue-card-date{ font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-dim); }
+  .issue-card-text{
+    font-size:11.5px; color:var(--text); line-height:1.4;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .issue-card.empty .issue-card-text{ color:var(--text-dim); font-style:italic; }
+
+  body.modal-open{ overflow:hidden; }
+  .modal-overlay[hidden]{ display:none !important; }
+  .modal-overlay{
+    position:fixed; inset:0; z-index:200; background:rgba(2,24,36,0.55); backdrop-filter:blur(3px);
+    display:flex; align-items:center; justify-content:center; padding:24px;
+  }
+  .modal{
+    background:var(--surface); width:min(820px, 100%); max-height:calc(100vh - 48px); border-radius:14px;
+    box-shadow:0 24px 60px rgba(0,0,0,0.35); display:flex; flex-direction:column; overflow:hidden;
+  }
+  .modal-head{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:20px 24px;
+    background:linear-gradient(120deg, var(--blue-900), var(--blue-700)); color:#fff;
+  }
+  .modal-kicker{ font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700; letter-spacing:1px; color:var(--yellow); }
+  .modal-head h3{ font-family:'Plus Jakarta Sans',sans-serif; font-size:19px; font-weight:700; margin-top:4px; }
+  .modal-sub{ margin-top:6px; font-size:12px; color:rgba(255,255,255,0.8); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .modal-close{
+    background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:#fff; width:34px; height:34px;
+    border-radius:8px; font-size:22px; line-height:1; cursor:pointer; flex-shrink:0;
+  }
+  .modal-close:hover{ background:rgba(255,255,255,0.28); }
+  .modal-body{ padding:22px 24px 24px; overflow-y:auto; display:flex; flex-direction:column; gap:20px; }
+  .issue-latest-card{
+    background:#FFFBEF; border:1px solid #F2D58A; border-left:4px solid var(--yellow-deep); border-radius:10px; padding:16px 18px;
+  }
+  .issue-latest-card.empty{ background:#F7FAFC; border-color:var(--border); border-left-color:#C5D0D8; color:var(--text-dim); font-style:italic; font-size:13px; }
+  .issue-latest-card .issue-body{ font-size:14.5px; }
+  .issue-meta{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-mute); margin-bottom:6px; }
+  .issue-body{ font-size:13px; color:var(--text); line-height:1.6; white-space:pre-wrap; word-wrap:break-word; }
+  .issue-section-title{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--blue-800); margin-bottom:10px; }
+  .issue-history-item{ border-left:2px solid var(--border); padding:4px 0 12px 14px; }
+  .issue-empty-note{ font-size:12px; color:var(--text-dim); font-style:italic; }
+  .issue-form{ border-top:1px solid var(--border); padding-top:18px; }
+  .issue-form textarea{
+    width:100%; border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-family:'Inter',sans-serif;
+    font-size:13px; color:var(--text); resize:vertical; outline:none; background:var(--bg);
+  }
+  .issue-form textarea:focus{ border-color:var(--blue-500); background:#fff; }
+  .issue-form-foot{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:10px; }
+  #issue-form-msg{ font-size:12px; color:var(--text-mute); }
+  #issue-save{
+    background:var(--blue-800); color:#fff; border:none; border-radius:8px; padding:9px 18px; font-weight:600;
+    font-size:13px; cursor:pointer; font-family:'Inter',sans-serif;
+  }
+  #issue-save:hover{ background:var(--blue-700); }
+  #issue-save:disabled{ opacity:0.6; cursor:wait; }
 
   /* ---------- LOGIN SCREEN ---------- */
   #app[hidden], #login-screen[hidden]{ display:none !important; }
@@ -573,6 +641,7 @@
               <th style="text-align:center">Sisipan</th>
               <th data-key="progress_fisik_persen">Progres Fisik <span class="arrow">&#9650;&#9660;</span></th>
               <th data-key="progres_legal">Progres Legal <span class="arrow">&#9650;&#9660;</span></th>
+              <th data-role-only="admin">Issue Update</th>
             </tr>
           </thead>
           <tbody id="table-body"></tbody>
@@ -592,6 +661,37 @@
   </div>
 </div>
 </div><!-- /#app -->
+
+<!-- ============================================================
+     POP-UP ISSUE UPDATE (khusus admin)
+     ============================================================ -->
+<div id="issue-modal" class="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="issue-modal-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-kicker">ISSUE TERAKHIR</div>
+        <h3 id="issue-modal-title">—</h3>
+        <div class="modal-sub" id="issue-modal-sub"></div>
+      </div>
+      <button class="modal-close" id="issue-modal-close" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="issue-latest"></div>
+      <div class="issue-history-wrap">
+        <div class="issue-section-title">Riwayat Issue</div>
+        <div id="issue-history"></div>
+      </div>
+      <form id="issue-form" class="issue-form">
+        <div class="issue-section-title">Tambah Update Issue</div>
+        <textarea id="issue-text" rows="4" placeholder="Tulis perkembangan / kendala terbaru proyek ini…" required></textarea>
+        <div class="issue-form-foot">
+          <span id="issue-form-msg"></span>
+          <button type="submit" id="issue-save">Simpan Issue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ============================================================
@@ -715,26 +815,41 @@ function sessionExpired(){
   showLogin('Sesi Anda telah berakhir. Silakan login kembali.');
 }
 
-async function fetchTable(table){
-  const token = await getAccessToken();
-  let res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*`, {
+/* Request ke Supabase REST memakai token user (refresh otomatis sekali bila 401) */
+async function apiRequest(path, options = {}){
+  const doFetch = (token) => fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...options,
     headers: {
       apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${token}`,
+      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(options.headers || {})
     }
   });
+  let res = await doFetch(await getAccessToken());
   if(res.status === 401){
     // token ditolak -> coba refresh sekali
     try{ await refreshSession(); } catch(e){ const err = new Error('SESSION_EXPIRED'); err.sessionExpired = true; throw err; }
-    res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*`, {
-      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SESSION.access_token}` }
-    });
+    res = await doFetch(SESSION.access_token);
   }
   if(!res.ok){
     const body = await res.text().catch(()=> '');
-    throw new Error(`Gagal memuat tabel "${table}" (HTTP ${res.status}). ${body}`);
+    const err = new Error(`HTTP ${res.status}. ${body}`);
+    err.status = res.status;
+    throw err;
   }
-  return res.json();
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;   // 201/204 dari Prefer: return=minimal tidak berisi body
+}
+
+async function fetchTable(table, query = ''){
+  try{
+    return await apiRequest(`${table}?select=*${query}`);
+  } catch(err){
+    if(err.sessionExpired) throw err;
+    err.message = `Gagal memuat tabel "${table}" (${err.message})`;
+    throw err;
+  }
 }
 
 function setStatus(kind, msg){
@@ -759,6 +874,27 @@ function setStatus(kind, msg){
 
 let RAW_DATA = { kpi: [], upt: [], rekap: [] };
 
+/* ---------------- ISSUE UPDATE (khusus admin) ----------------
+   Tabel Supabase: public.issue_update (lihat supabase/issue_update.sql)
+   ISSUES = { "<nama proyek psn>": [issue terbaru, ..., issue terlama] } */
+const ISSUE_TABLE = 'issue_update';
+let ISSUES = {};
+let ISSUES_ERROR = null;
+
+async function loadIssues(){
+  ISSUES = {};
+  ISSUES_ERROR = null;
+  if(!SESSION || SESSION.role !== 'admin') return;
+  try{
+    const rows = await fetchTable(ISSUE_TABLE, '&order=tanggal.desc,id.desc');
+    rows.forEach(r => { (ISSUES[r.psn] = ISSUES[r.psn] || []).push(r); });
+  } catch(err){
+    if(err.sessionExpired) throw err;
+    console.error(err);
+    ISSUES_ERROR = err.message;
+  }
+}
+
 async function loadAll(){
   if(!SESSION) return;
   setStatus('loading');
@@ -769,7 +905,15 @@ async function loadAll(){
       fetchTable('rekap_psn_nonpsn')
     ]);
     RAW_DATA = { kpi: kpiRows, upt: uptRows, rekap: rekapRows };
+    await loadIssues();
     setStatus('ok');
+    if(ISSUES_ERROR){
+      const banner = document.getElementById('status-banner');
+      banner.classList.add('show');
+      banner.classList.remove('error');
+      document.getElementById('status-text').textContent =
+        'Data dashboard berhasil dimuat, tetapi kolom Issue Update belum bisa dimuat. Pastikan supabase/issue_update.sql sudah dijalankan. Detail: ' + ISSUES_ERROR;
+    }
     document.getElementById('last-updated').textContent =
       'Terakhir dimuat: ' + new Date().toLocaleString('id-ID', { dateStyle:'medium', timeStyle:'short' });
     renderAll();
@@ -962,6 +1106,7 @@ function getFiltered(){
 
 function renderTable(){
   const rows = getFiltered();
+  const isAdmin = !!SESSION && SESSION.role === 'admin';
   const tbody = document.getElementById('table-body');
   tbody.innerHTML = '';
   rows.forEach(r => {
@@ -992,7 +1137,14 @@ function renderTable(){
           <div class="progress-pct">${legalPct.toFixed(0)}%</div>
         </div>
       </td>
+      ${isAdmin ? `<td class="issue-col">${issueCardHtml(r.psn)}</td>` : ''}
     `;
+    if(isAdmin){
+      tr.querySelector('.issue-card').addEventListener('click', (ev) => {
+        ev.stopPropagation();   // jangan buka detail baris
+        openIssueModal(r);
+      });
+    }
     const legalStage = (label, val) => {
       const done = val === true || val === 't' || val === 'true' || val === 1 || val === '1';
       return `<span class="legal-check"><span class="ic ${done?'done':'pending'}">${done ? '&#10003;' : '&#183;'}</span>${label}</span>`;
@@ -1007,7 +1159,7 @@ function renderTable(){
     const detailTr = document.createElement('tr');
     detailTr.className = 'detail-row';
     detailTr.innerHTML = `
-      <td colspan="11">
+      <td colspan="${isAdmin ? 12 : 11}">
         <div class="detail-inner">
           <div><b>Ruas Penghantar Terdampak (${ruasList.length}):</b>${ruasHtml}</div>
           <div class="detail-grid">
@@ -1094,6 +1246,113 @@ document.getElementById('export-btn').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
+// ---------------- ISSUE UPDATE: KARTU & POP-UP ----------------
+function escapeHtml(v){
+  return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formatTanggal(v){
+  if(!v) return '-';
+  const d = new Date(v);
+  return isNaN(d) ? escapeHtml(v) : d.toLocaleString('id-ID', { dateStyle:'medium', timeStyle:'short' });
+}
+
+function issueCardHtml(psn){
+  const list = ISSUES[psn] || [];
+  const latest = list[0];
+  if(!latest){
+    return `<button type="button" class="issue-card empty">
+      <span class="issue-card-title">Issue Terakhir</span>
+      <span class="issue-card-text">Belum ada issue</span>
+    </button>`;
+  }
+  return `<button type="button" class="issue-card">
+    <span class="issue-card-title">Issue Terakhir${list.length > 1 ? ` <span class="issue-count">${list.length}</span>` : ''}</span>
+    <span class="issue-card-date">${formatTanggal(latest.tanggal)}</span>
+    <span class="issue-card-text">${escapeHtml(latest.issue)}</span>
+  </button>`;
+}
+
+let ISSUE_MODAL_ROW = null;
+
+function renderIssueModal(){
+  const r = ISSUE_MODAL_ROW;
+  if(!r) return;
+  const list = ISSUES[r.psn] || [];
+  const latest = list[0];
+  document.getElementById('issue-modal-title').textContent = (r.psn || '').trim();
+  document.getElementById('issue-modal-sub').innerHTML =
+    `<span class="badge-jenis ${r.jenis==='PSN'?'psn':'nonpsn'}">${escapeHtml(r.jenis)}</span> ${escapeHtml(r.upt_terdampak || '')}`;
+
+  document.getElementById('issue-latest').innerHTML = latest
+    ? `<div class="issue-latest-card">
+         <div class="issue-meta">${formatTanggal(latest.tanggal)}${latest.dibuat_oleh ? ' &middot; ' + escapeHtml(latest.dibuat_oleh) : ''}</div>
+         <div class="issue-body">${escapeHtml(latest.issue)}</div>
+       </div>`
+    : `<div class="issue-latest-card empty">${ISSUES_ERROR ? 'Data issue belum bisa dimuat dari Supabase.' : 'Belum ada issue untuk proyek ini.'}</div>`;
+
+  const older = list.slice(1);
+  document.getElementById('issue-history').innerHTML = older.length
+    ? older.map(i => `
+        <div class="issue-history-item">
+          <div class="issue-meta">${formatTanggal(i.tanggal)}${i.dibuat_oleh ? ' &middot; ' + escapeHtml(i.dibuat_oleh) : ''}</div>
+          <div class="issue-body">${escapeHtml(i.issue)}</div>
+        </div>`).join('')
+    : `<div class="issue-empty-note">Tidak ada riwayat sebelumnya.</div>`;
+}
+
+function openIssueModal(row){
+  if(!SESSION || SESSION.role !== 'admin') return;
+  ISSUE_MODAL_ROW = row;
+  document.getElementById('issue-text').value = '';
+  document.getElementById('issue-form-msg').textContent = '';
+  renderIssueModal();
+  document.getElementById('issue-modal').hidden = false;
+  document.body.classList.add('modal-open');
+}
+
+function closeIssueModal(){
+  document.getElementById('issue-modal').hidden = true;
+  document.body.classList.remove('modal-open');
+  ISSUE_MODAL_ROW = null;
+}
+
+document.getElementById('issue-modal-close').addEventListener('click', closeIssueModal);
+document.getElementById('issue-modal').addEventListener('click', (e) => {
+  if(e.target.id === 'issue-modal') closeIssueModal();
+});
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape' && !document.getElementById('issue-modal').hidden) closeIssueModal();
+});
+
+document.getElementById('issue-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if(!ISSUE_MODAL_ROW || !SESSION || SESSION.role !== 'admin') return;
+  const text = document.getElementById('issue-text').value.trim();
+  const msg = document.getElementById('issue-form-msg');
+  const btn = document.getElementById('issue-save');
+  if(!text){ msg.textContent = 'Isi issue terlebih dahulu.'; return; }
+  btn.disabled = true;
+  msg.textContent = 'Menyimpan…';
+  try{
+    await apiRequest(ISSUE_TABLE, {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ psn: ISSUE_MODAL_ROW.psn, issue: text })
+    });
+    await loadIssues();
+    renderIssueModal();
+    renderTable();
+    document.getElementById('issue-text').value = '';
+    msg.textContent = 'Issue tersimpan.';
+  } catch(err){
+    console.error(err);
+    if(err.sessionExpired){ closeIssueModal(); sessionExpired(); return; }
+    msg.textContent = 'Gagal menyimpan: ' + err.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 // ---------------- LEGEND TOGGLE ----------------
 document.getElementById('legend-toggle').addEventListener('click', function(){
   const panel = document.getElementById('legend-panel');
@@ -1116,6 +1375,10 @@ setInterval(tickClock, 1000);
 
 // ---------------- ALUR LOGIN -> DASHBOARD ----------------
 function showLogin(message){
+  if(!document.getElementById('issue-modal').hidden) closeIssueModal();
+  currentSearch = '';
+  document.getElementById('search-input').value = '';
+  ISSUES = {};
   if(autoRefreshTimer){ clearInterval(autoRefreshTimer); autoRefreshTimer = null; }
   document.body.classList.remove('role-admin', 'role-viewer');
   document.getElementById('app').hidden = true;
