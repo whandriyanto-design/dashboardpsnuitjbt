@@ -198,6 +198,77 @@
 
   footer{ margin-top:34px; padding-top:18px; border-top:1px solid var(--border); font-size:11px; color:var(--text-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
 
+  /* ---------- USER / ROLE (header) ---------- */
+  .user-box{ display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:6px; flex-wrap:wrap; }
+  .user-box .user-email{ color:#fff; font-weight:600; }
+  .role-badge{
+    font-family:'JetBrains Mono', monospace; font-size:10px; font-weight:700; letter-spacing:0.5px;
+    padding:2px 8px; border-radius:4px;
+  }
+  .role-badge.admin{ background:var(--yellow); color:var(--blue-900); }
+  .role-badge.viewer{ background:rgba(255,255,255,0.2); color:#fff; border:1px solid rgba(255,255,255,0.35); }
+  .top-meta .btn-row{ display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap; }
+  .top-meta button.logout{ background:rgba(214,72,60,0.85); border-color:rgba(255,255,255,0.3); }
+  .top-meta button.logout:hover{ background:#D6483C; }
+  [data-role-only]{ display:none !important; }
+  body.role-admin [data-role-only="admin"]{ display:inline-block !important; }
+
+  /* ---------- LOGIN SCREEN ---------- */
+  #app[hidden], #login-screen[hidden]{ display:none !important; }
+  #login-screen{
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background-color:#132232; overflow:hidden; z-index:100;
+    font-family:'Segoe UI', 'Inter', system-ui, sans-serif;
+  }
+  #login-screen .psn-scene{ position:absolute; inset:0; width:100%; height:100%; z-index:1; }
+  #login-screen .bg-vignette{
+    position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:radial-gradient(circle at center, rgba(16,30,46,0.2) 0%, rgba(10,20,34,0.46) 100%);
+  }
+  .ocs-pulse{ stroke-dasharray:85 420; animation:ocsFlow 3.4s linear infinite; }
+  @keyframes ocsFlow{ from{ stroke-dashoffset:505; } to{ stroke-dashoffset:0; } }
+  .dam-water-flow{ stroke-dasharray:10 12; animation:waterDrop 1.05s linear infinite; }
+  .dam-ripple{ animation:ripplePulse 2.4s ease-in-out infinite alternate; }
+  @keyframes waterDrop{ from{ stroke-dashoffset:22; } to{ stroke-dashoffset:0; } }
+  @keyframes ripplePulse{ 0%{ opacity:0.22; } 100%{ opacity:0.72; } }
+  .toll-median-flow{ stroke-dasharray:70 210; animation:tollFlow 4.5s linear infinite; }
+  @keyframes tollFlow{ from{ stroke-dashoffset:560; } to{ stroke-dashoffset:0; } }
+
+  .login-card{
+    position:relative; z-index:3; width:370px; max-width:calc(100vw - 32px); padding:32px 32px 30px; border-radius:16px;
+    background:rgba(18,32,48,0.78); border:1px solid rgba(159,196,214,0.28);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.5); color:#f1f7fa;
+  }
+  .login-card .login-logo{ display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .login-card .login-logo img{ width:44px; height:48px; object-fit:contain; }
+  .login-card .login-logo span{ font-size:11.5px; line-height:1.35; color:#bfd4e0; font-weight:600; letter-spacing:0.3px; }
+  .login-card h2{ font-size:22px; margin-bottom:6px; font-weight:600; }
+  .login-card p.hint{ color:#bfd4e0; font-size:13px; margin-bottom:22px; }
+  .login-card label{ display:block; font-size:11.5px; color:#bfd4e0; margin-bottom:6px; font-weight:600; }
+  .login-card input{
+    width:100%; padding:12px 14px; margin-bottom:14px; border:1px solid rgba(159,196,214,0.35); border-radius:8px;
+    background:rgba(15,28,42,0.82); color:#f1f7fa; font-size:14px; outline:none; transition:border-color 0.2s;
+    font-family:inherit;
+  }
+  .login-card input:focus{ border-color:#7cc4d6; }
+  .login-card button{
+    width:100%; padding:12px; margin-top:4px; border:none; border-radius:8px;
+    background:linear-gradient(135deg, #2d6f8e, #5aa7c2); color:#fff; font-weight:600; font-size:15px;
+    cursor:pointer; transition:opacity 0.2s; font-family:inherit;
+  }
+  .login-card button:hover{ opacity:0.92; }
+  .login-card button:disabled{ opacity:0.6; cursor:wait; }
+  .login-error{
+    display:none; margin-bottom:14px; padding:10px 12px; border-radius:8px; font-size:12.5px; line-height:1.45;
+    background:rgba(214,72,60,0.18); border:1px solid rgba(214,72,60,0.55); color:#ffd7d2;
+  }
+  .login-error.show{ display:block; }
+  .footer-tag{
+    position:absolute; bottom:18px; left:24px; z-index:3; color:#dcebf2; font-size:12px;
+    background:rgba(18,32,48,0.74); padding:7px 14px; border-radius:6px; border-left:3px solid #7cc4d6;
+  }
+
   @media (max-width: 1100px){
     .kpi-strip{ grid-template-columns:repeat(2,1fr); }
     .grid-2{ grid-template-columns:1fr; }
@@ -205,6 +276,127 @@
 </style>
 </head>
 <body>
+
+<!-- ============================================================
+     HALAMAN LOGIN
+     ============================================================ -->
+<div id="login-screen">
+  <!-- Background animasi PSN (gb_background.jpg + overlay animasi) -->
+  <svg class="psn-scene" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="glowIce" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="2.4" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="glowTeal" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="2.2" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- 1. GAMBAR BACKGROUND UTAMA (Ukuran asli 1344x756) -->
+      <image href="gb_background.jpg" x="0" y="0" width="1344" height="756" preserveAspectRatio="none"/>
+
+      <!-- 2. KABEL OCS KERETA CEPAT (Tepat di atas saluran kabel OCS kereta cepat) -->
+      <path id="ocs-wire" d="M 0 286 L 1060 464" fill="none" stroke="#8abed4" stroke-width="1.4" opacity="0.32"/>
+      <path d="M 0 286 L 1060 464" fill="none" stroke="#b6e2f2" stroke-width="2" class="ocs-pulse" filter="url(#glowIce)"/>
+
+      <!-- Flow Icon Bergerak pada Kabel OCS -->
+      <g filter="url(#glowIce)">
+        <polygon points="-7,0 0,-4 7,0 0,4" fill="#dff4fc">
+          <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#ocs-wire"/>
+          </animateMotion>
+        </polygon>
+      </g>
+
+      <!-- 3. ALIRAN AIR JATUH PADA SPILLWAY BENDUNGAN WADUK -->
+      <g stroke="#cde9f5" stroke-width="1.8" stroke-linecap="round" opacity="0.78">
+        <path id="dam-stream-1" d="M 843 344 Q 831 382 816 424" fill="none" class="dam-water-flow"/>
+        <path id="dam-stream-2" d="M 865 348 Q 854 384 840 426" fill="none" class="dam-water-flow" style="animation-delay: -0.35s;"/>
+        <path id="dam-stream-3" d="M 875 350 Q 865 386 853 428" fill="none" class="dam-water-flow" style="animation-delay: -0.7s;"/>
+        <path id="dam-stream-4" d="M 892 352 Q 883 388 871 428" fill="none" class="dam-water-flow" style="animation-delay: -0.2s;"/>
+        <path id="dam-stream-5" d="M 916 356 Q 909 390 899 426" fill="none" class="dam-water-flow" style="animation-delay: -0.55s;"/>
+        <path id="dam-stream-6" d="M 936 358 Q 930 384 924 408" fill="none" class="dam-water-flow" style="animation-delay: -0.85s;"/>
+      </g>
+
+      <!-- Flow Icon Butiran Air Jatuh Mengikuti Garis Aliran Bendungan -->
+      <g fill="#ebf7fc" filter="url(#glowIce)">
+        <ellipse rx="3.2" ry="1.6">
+          <animateMotion dur="1.35s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#dam-stream-1"/>
+          </animateMotion>
+        </ellipse>
+        <ellipse rx="3.2" ry="1.6">
+          <animateMotion dur="1.35s" begin="0.45s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#dam-stream-3"/>
+          </animateMotion>
+        </ellipse>
+        <ellipse rx="3.2" ry="1.6">
+          <animateMotion dur="1.35s" begin="0.85s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#dam-stream-5"/>
+          </animateMotion>
+        </ellipse>
+      </g>
+
+      <!-- Riak Kolam Olak Dasar Bendungan -->
+      <ellipse cx="868" cy="434" rx="64" ry="6.5" fill="none" stroke="#9fd1e6" stroke-width="1.4" class="dam-ripple"/>
+
+      <!-- 4. GARIS TENGAH PEMBATAS JALAN TOL (Tepat di median jalan tol utama) -->
+      <path id="toll-median"
+            d="M 0 488 C 120 502, 230 546, 350 589 C 460 624, 580 634, 670 626 C 790 615, 920 568, 1040 521 C 1140 486, 1250 481, 1344 490"
+            fill="none" stroke="#7cc4d6" stroke-width="2" stroke-linecap="round"
+            class="toll-median-flow" filter="url(#glowTeal)"/>
+
+      <!-- Flow Icon Bergerak di Sepanjang Garis Tengah Pembatas Jalan Tol -->
+      <g filter="url(#glowTeal)">
+        <rect x="-11" y="-1.8" width="22" height="3.6" rx="1.8" fill="#c5ebf5">
+          <animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#toll-median"/>
+          </animateMotion>
+        </rect>
+        <rect x="-11" y="-1.8" width="22" height="3.6" rx="1.8" fill="#8ad0e3">
+          <animateMotion dur="6.5s" begin="3.25s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#toll-median"/>
+          </animateMotion>
+        </rect>
+      </g>
+    </svg>
+
+  <div class="bg-vignette"></div>
+
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="logo_pln.png" alt="Logo PLN" onerror="this.style.display='none'">
+      <span>PT PLN (Persero) UIT JBT<br>Monitoring PSN &amp; Non&#8209;PSN</span>
+    </div>
+    <h2>Masuk Aplikasi</h2>
+    <p class="hint">Silakan masukkan username dan password Anda</p>
+    <div class="login-error" id="login-error"></div>
+    <form id="login-form" autocomplete="on" novalidate>
+      <label for="login-username">Username</label>
+      <input type="text" id="login-username" name="username" placeholder="contoh: admin@pln.co.id" autocomplete="username" required>
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" name="password" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit" id="login-btn">Login</button>
+    </form>
+  </div>
+
+  <div class="footer-tag">
+    Proyek Strategis Nasional — Kereta Cepat KCIC • Waduk • Jalan Tol
+  </div>
+</div>
+
+<!-- ============================================================
+     DASHBOARD (hanya tampil setelah login)
+     ============================================================ -->
+<div id="app" hidden>
 <div class="wrap">
 
   <div class="topbar">
@@ -227,7 +419,15 @@
         <div class="top-meta">
           <div class="badge"><span class="dot" id="conn-dot"></span><span id="conn-label">Menghubungkan ke Supabase…</span></div>
           <div id="last-updated">Terakhir dimuat: —</div>
-          <button id="refresh-btn">&#8635; Muat ulang data</button>
+          <div class="user-box">
+            <span class="user-email" id="user-email">—</span>
+            <span class="role-badge" id="user-role">—</span>
+          </div>
+          <div class="btn-row">
+            <button id="refresh-btn" data-role-only="admin" title="Khusus admin">&#8635; Muat ulang data</button>
+            <button id="export-btn" data-role-only="admin" title="Khusus admin">&#8681; Unduh CSV</button>
+            <button id="logout-btn" class="logout">&#x23FB; Keluar</button>
+          </div>
         </div>
       </div>
     </div>
@@ -385,12 +585,13 @@
     </div>
 
     <footer>
-      <span>Dashboard live &middot; data ditarik langsung dari Database PSN UITJBT(read-only)</span>
+      <span>Dashboard live &middot; data ditarik langsung dari Database PSN UITJBT &middot; <span id="footer-access">read-only</span></span>
       <span>© 2026 PT PLN (Persero) UIT JBT. All Rights Reserved.</span>
     </footer>
 
   </div>
 </div>
+</div><!-- /#app -->
 
 <script>
 /* ============================================================
@@ -415,13 +616,120 @@ function progressColor(pct){
   return '#D6483C';
 }
 
+/* ============================================================
+   OTENTIKASI & OTORISASI (Supabase Auth)
+   ------------------------------------------------------------
+   - Login memakai Supabase Auth (email + password).
+   - Role diambil dari app_metadata.role milik user di Supabase
+     ('admin' atau 'viewer'); lihat supabase/setup_auth.sql.
+   - Semua query data memakai access token user, sehingga RLS
+     di Supabase yang menentukan siapa boleh membaca/menulis.
+   ============================================================ */
+const SESSION_KEY = 'psn_dashboard_session';
+const ALLOWED_ROLES = ['admin', 'viewer'];
+let SESSION = null;          // { access_token, refresh_token, expires_at, email, role }
+let autoRefreshTimer = null;
+
+function saveSession(s){
+  SESSION = s;
+  if(s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+  else localStorage.removeItem(SESSION_KEY);
+}
+
+function sessionFromAuthResponse(data){
+  const user = data.user || {};
+  const role = (user.app_metadata && user.app_metadata.role) || null;
+  return {
+    access_token: data.access_token,
+    refresh_token: data.refresh_token,
+    expires_at: data.expires_at || (Math.floor(Date.now()/1000) + (data.expires_in || 3600)),
+    email: user.email,
+    role
+  };
+}
+
+async function authRequest(grantType, body){
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${grantType}`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok){
+    const err = new Error(data.error_description || data.msg || data.message || `HTTP ${res.status}`);
+    err.status = res.status;
+    err.code = data.error_code || data.error;
+    throw err;
+  }
+  return data;
+}
+
+async function signIn(username, password){
+  const data = await authRequest('password', { email: username, password });
+  const s = sessionFromAuthResponse(data);
+  if(!ALLOWED_ROLES.includes(s.role)){
+    // user ada di Supabase tetapi belum diberi role -> tolak
+    await signOutRemote(s.access_token);
+    throw new Error('Akun Anda belum memiliki hak akses (role) ke dashboard ini. Hubungi admin.');
+  }
+  saveSession(s);
+  return s;
+}
+
+async function refreshSession(){
+  if(!SESSION || !SESSION.refresh_token) throw new Error('Sesi tidak valid');
+  const data = await authRequest('refresh_token', { refresh_token: SESSION.refresh_token });
+  const s = sessionFromAuthResponse(data);
+  if(!ALLOWED_ROLES.includes(s.role)) throw new Error('Role tidak valid');
+  saveSession(s);
+  return s;
+}
+
+/* Pastikan access token masih berlaku (refresh 60 detik sebelum kedaluwarsa) */
+async function getAccessToken(){
+  if(!SESSION) throw new Error('Belum login');
+  if(SESSION.expires_at - 60 <= Math.floor(Date.now()/1000)){
+    await refreshSession();
+  }
+  return SESSION.access_token;
+}
+
+async function signOutRemote(token){
+  try{
+    await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` }
+    });
+  } catch(e){ /* abaikan: sesi lokal tetap dihapus */ }
+}
+
+async function logout(){
+  const token = SESSION && SESSION.access_token;
+  saveSession(null);
+  if(token) signOutRemote(token);
+  showLogin();
+}
+
+function sessionExpired(){
+  saveSession(null);
+  showLogin('Sesi Anda telah berakhir. Silakan login kembali.');
+}
+
 async function fetchTable(table){
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*`, {
+  const token = await getAccessToken();
+  let res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*`, {
     headers: {
       apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+      Authorization: `Bearer ${token}`
     }
   });
+  if(res.status === 401){
+    // token ditolak -> coba refresh sekali
+    try{ await refreshSession(); } catch(e){ const err = new Error('SESSION_EXPIRED'); err.sessionExpired = true; throw err; }
+    res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*`, {
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SESSION.access_token}` }
+    });
+  }
   if(!res.ok){
     const body = await res.text().catch(()=> '');
     throw new Error(`Gagal memuat tabel "${table}" (HTTP ${res.status}). ${body}`);
@@ -452,6 +760,7 @@ function setStatus(kind, msg){
 let RAW_DATA = { kpi: [], upt: [], rekap: [] };
 
 async function loadAll(){
+  if(!SESSION) return;
   setStatus('loading');
   try{
     const [kpiRows, uptRows, rekapRows] = await Promise.all([
@@ -466,7 +775,8 @@ async function loadAll(){
     renderAll();
   } catch(err){
     console.error(err);
-    setStatus('error', 'Tidak bisa memuat data dari Supabase. Periksa SUPABASE_URL, ANON_KEY, dan pastikan RLS policy SELECT sudah aktif untuk role anon. Detail: ' + err.message);
+    if(err.sessionExpired){ sessionExpired(); return; }
+    setStatus('error', 'Tidak bisa memuat data dari Supabase. Pastikan supabase/setup_auth.sql sudah dijalankan (policy SELECT untuk user login admin/viewer). Detail: ' + err.message);
   }
 }
 
@@ -758,7 +1068,31 @@ document.querySelectorAll('thead th[data-key]').forEach(th => {
   });
 });
 
-document.getElementById('refresh-btn').addEventListener('click', loadAll);
+document.getElementById('refresh-btn').addEventListener('click', () => {
+  if(SESSION && SESSION.role === 'admin') loadAll();
+});
+document.getElementById('logout-btn').addEventListener('click', logout);
+
+// ---------------- EXPORT CSV (khusus admin) ----------------
+document.getElementById('export-btn').addEventListener('click', () => {
+  if(!SESSION || SESSION.role !== 'admin') return;
+  const rows = getFiltered();
+  if(rows.length === 0){ alert('Tidak ada data untuk diunduh.'); return; }
+  const cols = Object.keys(rows[0]);
+  const esc = v => {
+    const s = v === null || v === undefined ? '' : String(v);
+    return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const csv = [cols.join(','), ...rows.map(r => cols.map(c => esc(r[c])).join(','))].join('\n');
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `rekap_psn_nonpsn_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
 
 // ---------------- LEGEND TOGGLE ----------------
 document.getElementById('legend-toggle').addEventListener('click', function(){
@@ -780,10 +1114,90 @@ function tickClock(){
 tickClock();
 setInterval(tickClock, 1000);
 
-loadAll();
-if(AUTO_REFRESH_MINUTES > 0){
-  setInterval(loadAll, AUTO_REFRESH_MINUTES * 60 * 1000);
+// ---------------- ALUR LOGIN -> DASHBOARD ----------------
+function showLogin(message){
+  if(autoRefreshTimer){ clearInterval(autoRefreshTimer); autoRefreshTimer = null; }
+  document.body.classList.remove('role-admin', 'role-viewer');
+  document.getElementById('app').hidden = true;
+  document.getElementById('login-screen').hidden = false;
+  document.title = 'Login — Portal Monitoring PSN';
+  const errBox = document.getElementById('login-error');
+  if(message){ errBox.textContent = message; errBox.classList.add('show'); }
+  else { errBox.textContent = ''; errBox.classList.remove('show'); }
+  document.getElementById('login-password').value = '';
+  setTimeout(() => document.getElementById('login-username').focus(), 0);
 }
+
+function showDashboard(){
+  const isAdmin = SESSION.role === 'admin';
+  document.body.classList.toggle('role-admin', isAdmin);
+  document.body.classList.toggle('role-viewer', !isAdmin);
+  document.getElementById('login-screen').hidden = true;
+  document.getElementById('app').hidden = false;
+  document.title = 'Monitoring PSN & Non-PSN — PLN';
+  document.getElementById('user-email').textContent = SESSION.email || '';
+  const roleEl = document.getElementById('user-role');
+  roleEl.textContent = isAdmin ? 'ADMIN' : 'VIEWER';
+  roleEl.className = 'role-badge ' + (isAdmin ? 'admin' : 'viewer');
+  document.getElementById('footer-access').textContent = isAdmin ? 'akses admin' : 'akses viewer (read-only)';
+
+  loadAll();
+  if(autoRefreshTimer) clearInterval(autoRefreshTimer);
+  if(AUTO_REFRESH_MINUTES > 0){
+    autoRefreshTimer = setInterval(loadAll, AUTO_REFRESH_MINUTES * 60 * 1000);
+  }
+}
+
+function loginErrorMessage(err){
+  const m = (err.message || '').toLowerCase();
+  if(err.status === 400 && (m.includes('invalid') || err.code === 'invalid_credentials')) return 'Username atau password salah.';
+  if(m.includes('email not confirmed')) return 'Akun belum dikonfirmasi di Supabase.';
+  if(m.includes('failed to fetch') || m.includes('network')) return 'Tidak dapat terhubung ke server Supabase. Periksa koneksi internet.';
+  return err.message || 'Login gagal.';
+}
+
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const username = document.getElementById('login-username').value.trim().toLowerCase();
+  const password = document.getElementById('login-password').value;
+  const errBox = document.getElementById('login-error');
+  const btn = document.getElementById('login-btn');
+  errBox.classList.remove('show');
+  if(!username || !password){
+    errBox.textContent = 'Username dan password wajib diisi.';
+    errBox.classList.add('show');
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Memeriksa…';
+  try{
+    await signIn(username, password);
+    showDashboard();
+  } catch(err){
+    console.error(err);
+    errBox.textContent = loginErrorMessage(err);
+    errBox.classList.add('show');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Login';
+  }
+});
+
+// Pulihkan sesi tersimpan (jika ada) saat halaman dibuka
+(async function init(){
+  try{
+    const stored = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+    if(stored && stored.refresh_token && ALLOWED_ROLES.includes(stored.role)){
+      SESSION = stored;
+      await getAccessToken();   // refresh bila sudah kedaluwarsa
+      showDashboard();
+      return;
+    }
+  } catch(e){
+    saveSession(null);
+  }
+  showLogin();
+})();
 </script>
 </body>
 </html>
