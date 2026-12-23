@@ -289,6 +289,7 @@
     font-family:'Segoe UI', 'Inter', system-ui, sans-serif;
   }
   #login-screen .psn-scene{ position:absolute; inset:0; width:100%; height:100%; z-index:1; }
+  #login-screen .psn-langit{ z-index:2; pointer-events:none; }
   #login-screen .bg-vignette{
     position:absolute; inset:0; z-index:2; pointer-events:none;
     background:radial-gradient(circle at center, rgba(16,30,46,0.2) 0%, rgba(10,20,34,0.46) 100%);
@@ -299,8 +300,13 @@
   .dam-ripple{ animation:ripplePulse 2.4s ease-in-out infinite alternate; }
   @keyframes waterDrop{ from{ stroke-dashoffset:22; } to{ stroke-dashoffset:0; } }
   @keyframes ripplePulse{ 0%{ opacity:0.22; } 100%{ opacity:0.72; } }
-  .toll-median-flow{ stroke-dasharray:70 210; animation:tollFlow 4.5s linear infinite; }
-  @keyframes tollFlow{ from{ stroke-dashoffset:560; } to{ stroke-dashoffset:0; } }
+  .mobil-pln{ animation:mobilGetar 0.45s ease-in-out infinite alternate; }
+  @keyframes mobilGetar{ to{ transform:translateY(-0.5px); } }
+  .bulan{ transform:translate(375px, 112px); }
+  .halo-bulan{ animation:haloBulan 5s ease-in-out infinite alternate; }
+  @keyframes haloBulan{ from{ opacity:0.75; } to{ opacity:1; } }
+  /* HP tegak: sisi kiri gambar terpotong, bulan digeser agar tetap di langit kiri layar */
+  @media (max-aspect-ratio: 1/1){ .bulan{ transform:translate(565px, 80px); } }
 
   .login-card{
     position:relative; z-index:3; width:370px; max-width:calc(100vw - 32px); padding:32px 32px 30px; border-radius:16px;
@@ -359,13 +365,12 @@
             <feMergeNode in="SourceGraphic"/>
           </feMerge>
         </filter>
-        <filter id="glowTeal" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="2.2" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
+        <radialGradient id="cahayaLangit"><stop offset="0" stop-color="#cfe6f2" stop-opacity="0.34"/><stop offset="0.3" stop-color="#a9cfe2" stop-opacity="0.15"/><stop offset="1" stop-color="#8abed4" stop-opacity="0"/></radialGradient>
+        <radialGradient id="haloBulan"><stop offset="0.3" stop-color="#f4f9f4" stop-opacity="0.75"/><stop offset="0.55" stop-color="#d5e9f1" stop-opacity="0.3"/><stop offset="1" stop-color="#b6e2f2" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mukaBulan" cx="0.42" cy="0.4"><stop offset="0" stop-color="#fffdf2" stop-opacity="1"/><stop offset="0.7" stop-color="#f3f1e2" stop-opacity="1"/><stop offset="1" stop-color="#d9e2e0" stop-opacity="1"/></radialGradient>
+        <radialGradient id="cahayaLampu"><stop offset="0" stop-color="#fffbe0" stop-opacity="1"/><stop offset="0.4" stop-color="#ffe9a0" stop-opacity="0.6"/><stop offset="1" stop-color="#FFC72C" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cahayaAspal"><stop offset="0" stop-color="#fff0b8" stop-opacity="0.5"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sorotLampu" gradientUnits="userSpaceOnUse" x1="-31" y1="0" x2="-135" y2="0"><stop offset="0" stop-color="#fff6cf" stop-opacity="0.8"/><stop offset="0.45" stop-color="#ffe9a0" stop-opacity="0.28"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient>
       </defs>
 
       <!-- 1. GAMBAR BACKGROUND UTAMA (Ukuran asli 1344x756) -->
@@ -416,28 +421,69 @@
       <!-- Riak Kolam Olak Dasar Bendungan -->
       <ellipse cx="868" cy="434" rx="64" ry="6.5" fill="none" stroke="#9fd1e6" stroke-width="1.4" class="dam-ripple"/>
 
-      <!-- 4. GARIS TENGAH PEMBATAS JALAN TOL (Tepat di median jalan tol utama) -->
-      <path id="toll-median"
-            d="M 0 488 C 120 502, 230 546, 350 589 C 460 624, 580 634, 670 626 C 790 615, 920 568, 1040 521 C 1140 486, 1250 481, 1344 490"
-            fill="none" stroke="#7cc4d6" stroke-width="2" stroke-linecap="round"
-            class="toll-median-flow" filter="url(#glowTeal)"/>
-
-      <!-- Flow Icon Bergerak di Sepanjang Garis Tengah Pembatas Jalan Tol -->
-      <g filter="url(#glowTeal)">
-        <rect x="-11" y="-1.8" width="22" height="3.6" rx="1.8" fill="#c5ebf5">
-          <animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto">
-            <mpath href="#toll-median"/>
-          </animateMotion>
-        </rect>
-        <rect x="-11" y="-1.8" width="22" height="3.6" rx="1.8" fill="#8ad0e3">
-          <animateMotion dur="6.5s" begin="3.25s" repeatCount="indefinite" rotate="auto">
-            <mpath href="#toll-median"/>
-          </animateMotion>
-        </rect>
+      <!-- 4. MOBIL DINAS PLN DI JALAN TOL
+           Lintasan mengikuti lajur bawah: dari kanan layar, lalu turun ke pojok kiri bawah.
+           Titik (0,0) mobil = aspal di bawah roda; mobil digambar menghadap kiri. -->
+      <path id="jalur-tol" fill="none" d="M 1440 509 C 1424 508.8, 1376 508.2, 1344 508 C 1312 507.8, 1274 507.3, 1250 508 C 1226 508.7, 1225 507.8, 1200 512 C 1175 516.2, 1125 527.2, 1100 533 C 1075 538.8, 1067 541.7, 1050 547 C 1033 552.3, 1017 558.8, 1000 565 C 983 571.2, 967 577.7, 950 584 C 933 590.3, 917 597.5, 900 603 C 883 608.5, 867 613.0, 850 617 C 833 621.0, 817 624.2, 800 627 C 783 629.8, 767 632.2, 750 634 C 733 635.8, 717 636.8, 700 638 C 683 639.2, 667 640.2, 650 641 C 633 641.8, 617 642.2, 600 643 C 583 643.8, 567 644.5, 550 646 C 533 647.5, 517 649.3, 500 652 C 483 654.7, 467 658.3, 450 662 C 433 665.7, 417 669.8, 400 674 C 383 678.2, 367 682.5, 350 687 C 333 691.5, 317 696.0, 300 701 C 283 706.0, 267 711.2, 250 717 C 233 722.8, 217 729.3, 200 736 C 183 742.7, 167 749.7, 150 757 C 133 764.3, 118 771.2, 100 780 C 82 788.8, 50 805.0, 40 810"/>
+      <g>
+        <animateMotion dur="13s" repeatCount="indefinite" rotate="auto-reverse"><mpath href="#jalur-tol"/></animateMotion>
+        <!-- Perspektif: makin dekat ke pojok bawah, mobil makin besar -->
+        <g>
+          <animateTransform attributeName="transform" type="scale" dur="13s" repeatCount="indefinite" values="0.62;0.8;1;1.35" keyTimes="0;0.35;0.65;1"/>
+          <!-- Sorot lampu depan -->
+          <path d="M -31 -13 L -128 -20 Q -140 -4 -124 7 L -31 -9 Z" fill="url(#sorotLampu)"/>
+          <ellipse cx="-82" cy="1" rx="42" ry="5" fill="url(#cahayaAspal)"/>
+          <ellipse cx="0" cy="0" rx="35" ry="3" fill="#07111b" opacity="0.5"/>
+          <g class="mobil-pln">
+            <!-- Bodi -->
+            <path d="M -33 -7 L -33 -13 Q -32 -16 -26 -17 L -17 -18.5 L -9 -27 Q -7.5 -28.5 -5 -28.5 L 28 -28.5 Q 32 -28.5 32.5 -25 L 33.5 -7 Q 33.5 -5 31 -5 L -31 -5 Q -33 -5 -33 -7 Z" fill="#eef5f8" stroke="#9fb9c7" stroke-width="0.7"/>
+            <!-- Kaca -->
+            <path d="M -14 -18.5 L -7.4 -25.4 Q -6.6 -26.2 -5.5 -26.2 L -2 -26.2 L -2 -18.5 Z" fill="#1c3b50"/>
+            <path d="M 0.5 -26.2 H 12 V -18.5 H 0.5 Z" fill="#1c3b50"/>
+            <!-- Garis warna tema: biru toska dan kuning -->
+            <path d="M -33 -11 L 33.3 -11 L 33.5 -7 L -33 -7 Z" fill="#00A2B9"/>
+            <path d="M -33 -12.6 L 33.2 -12.6 L 33.3 -11 L -33 -11 Z" fill="#FFC72C"/>
+            <text x="22.6" y="-16.2" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="8.6" font-weight="800" fill="#035B71">PLN</text>
+            <path d="M -0.8 -18 V -6 M 13.2 -26 V -6" stroke="#9fb9c7" stroke-width="0.6"/>
+            <!-- Tangga dan lampu rotator di atap -->
+            <path d="M 3 -31.5 H 31 M 3 -29.6 H 31 M 7 -31.5 V -28.5 M 13 -31.5 V -28.5 M 19 -31.5 V -28.5 M 25 -31.5 V -28.5" stroke="#FFC72C" stroke-width="0.9"/>
+            <rect x="-4" y="-31" width="5" height="2.6" rx="1" fill="#F2A600"/>
+            <!-- Lampu depan menyala dan lampu belakang -->
+            <circle cx="-31" cy="-13" r="7" fill="url(#cahayaLampu)"/>
+            <ellipse cx="-31.4" cy="-13.4" rx="2" ry="2.2" fill="#fffbe6"/>
+            <rect x="31.4" y="-16.5" width="2" height="4.5" rx="0.8" fill="#D6483C"/>
+            <g transform="translate(-19,-6)">
+              <circle r="6" fill="#0d1a27"/><circle r="3.4" fill="#b9cbd6"/>
+              <path d="M -3 0 H 3 M 0 -3 V 3" stroke="#3b5264" stroke-width="1.1">
+                <animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="0.6s" repeatCount="indefinite"/>
+              </path>
+            </g>
+            <g transform="translate(20,-6)">
+              <circle r="6" fill="#0d1a27"/><circle r="3.4" fill="#b9cbd6"/>
+              <path d="M -3 0 H 3 M 0 -3 V 3" stroke="#3b5264" stroke-width="1.1">
+                <animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="0.6s" repeatCount="indefinite"/>
+              </path>
+            </g>
+          </g>
+        </g>
       </g>
     </svg>
 
   <div class="bg-vignette"></div>
+
+  <!-- Bulan ditaruh di atas vignette agar cahayanya tidak ikut digelapkan -->
+  <svg class="psn-scene psn-langit" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <!-- 1b. BULAN PURNAMA DAN CAHAYANYA (langit sisi kiri) -->
+      <g class="bulan">
+        <circle r="330" fill="url(#cahayaLangit)"/>
+        <circle r="78" fill="url(#haloBulan)" class="halo-bulan"/>
+        <circle r="29" fill="url(#mukaBulan)"/>
+        <g fill="#b9cbd3" opacity="0.5">
+          <ellipse cx="-9" cy="-8" rx="8" ry="6.5"/><ellipse cx="7" cy="-12" rx="4.5" ry="3.5"/>
+          <ellipse cx="9" cy="4" rx="7" ry="5.5"/><ellipse cx="-6" cy="11" rx="5" ry="3.8"/><circle cx="-18" cy="4" r="2.6"/>
+        </g>
+      </g>
+  </svg>
 
   <div class="login-card">
     <div class="login-logo">
