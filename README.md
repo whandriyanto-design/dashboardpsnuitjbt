@@ -18,20 +18,24 @@ Data diadopsi dari link A1 spreadsheet, database menggunakan Supabase (free).
 Aplikasi selalu membuka halaman login terlebih dahulu. Otentikasi memakai **Supabase Auth**,
 role disimpan di `app_metadata.role` user Supabase.
 
-| Role | Username | Password | Hak akses |
-|---|---|---|---|
-| Admin | `admin@pln.co.id` | `admin123` | Lihat dashboard, tombol *Muat ulang data*, *Unduh CSV*; di database boleh baca + tulis |
-| Viewer | `viewer@pln.co.id` | `viewer123` | Lihat dashboard saja (read-only) |
+| Role | Username | Hak akses |
+|---|---|---|
+| Admin | `admin@pln.co.id` | Lihat dashboard, tombol *Muat ulang data*, *Unduh CSV*; di database boleh baca + tulis |
+| Viewer | `viewer@pln.co.id` | Lihat dashboard saja (read-only) |
+
+Password tidak ditulis di repositori ini karena bersifat publik. Minta ke admin aplikasi.
 
 ## Setup Supabase (sekali saja)
 
 1. Buka project Supabase → **SQL Editor** → *New query*.
-2. Tempel isi `supabase/setup_auth.sql`, lalu **Run**.
+2. Tempel isi `supabase/setup_auth.sql`, isi password kedua akun di bagian **ISI PASSWORD DI SINI**, lalu **Run**.
+   Isi password hanya di SQL Editor, jangan di file ini.
 3. Skrip membuat kedua akun, lalu mengunci tabel `summary_kpi`, `rekap_per_upt`,
    `rekap_psn_nonpsn` sehingga hanya user yang sudah login (admin/viewer) yang bisa membaca data;
    akses tanpa login (anon) dicabut.
 
-Ganti password default setelah aplikasi dipakai (Supabase → Authentication → Users).
+Mengganti password: isi password baru di skrip yang sama lewat SQL Editor, lalu **Run** lagi. Password yang dibiarkan
+kosong tidak mengubah password akun yang sudah ada.
 
 ## Kolom Issue Update (khusus admin)
 

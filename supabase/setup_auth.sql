@@ -2,12 +2,16 @@
 --  SETUP OTENTIKASI & OTORISASI — Dashboard Monitoring PSN UIT JBT
 -- =====================================================================
 --  Jalankan seluruh skrip ini SEKALI di Supabase:
---    Dashboard Supabase → SQL Editor → New query → tempel → Run
+--    Dashboard Supabase → SQL Editor → New query → tempel →
+--    isi password di bagian "ISI PASSWORD DI SINI" → Run
+--
+--  PENTING: isi password HANYA di SQL Editor Supabase. JANGAN menyimpan
+--  password di file ini, karena repositori GitHub-nya publik.
 --
 --  Skrip ini:
 --   1. Membuat 2 akun login di Supabase Auth (atau memperbarui jika sudah ada)
---        admin   : admin@pln.co.id  / admin123   → role 'admin'
---        viewer  : viewer@pln.co.id / viewer123  → role 'viewer'
+--        admin   : admin@pln.co.id   → role 'admin'
+--        viewer  : viewer@pln.co.id  → role 'viewer'
 --      Role disimpan di app_metadata.role (tidak bisa diubah sendiri oleh user).
 --   2. Membuat fungsi public.app_role() untuk membaca role dari JWT.
 --   3. Mengunci tabel/view dashboard:
@@ -15,7 +19,8 @@
 --        - viewer & admin (login) : bisa membaca (SELECT)
 --        - admin                  : juga boleh INSERT / UPDATE / DELETE
 --                                   (hanya berlaku bila objeknya TABEL)
---  Skrip aman dijalankan berulang kali.
+--  Skrip aman dijalankan berulang kali. Password yang dibiarkan kosong ('')
+--  tidak mengubah password akun yang sudah ada.
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
@@ -33,6 +38,10 @@ begin
   select id into v_id from auth.users where lower(email) = lower(p_email) limit 1;
 
   if v_id is null then
+    if coalesce(p_password, '') = '' then
+      raise exception 'Password untuk % belum diisi. Isi dulu di bagian ISI PASSWORD DI SINI.', p_email;
+    end if;
+
     v_id := gen_random_uuid();
     insert into auth.users (
       instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
@@ -54,7 +63,8 @@ begin
     );
   else
     update auth.users
-       set encrypted_password = extensions.crypt(p_password, extensions.gen_salt('bf')),
+       set encrypted_password = case when coalesce(p_password, '') = '' then encrypted_password
+                                     else extensions.crypt(p_password, extensions.gen_salt('bf')) end,
            email_confirmed_at = coalesce(email_confirmed_at, now()),
            raw_app_meta_data  = coalesce(raw_app_meta_data, '{}'::jsonb) || jsonb_build_object('role', p_role),
            updated_at         = now()
@@ -63,8 +73,9 @@ begin
 end;
 $$;
 
-select pg_temp.upsert_dashboard_user('admin@pln.co.id', 'admin123',  'admin');
-select pg_temp.upsert_dashboard_user('viewer@pln.co.id',  'viewer123', 'viewer');
+-- >>> ISI PASSWORD DI SINI (di antara tanda kutip kosong), hanya di SQL Editor <<<
+select pg_temp.upsert_dashboard_user('admin@pln.co.id',  '', 'admin');
+select pg_temp.upsert_dashboard_user('viewer@pln.co.id', '', 'viewer');
 
 
 -- ---------------------------------------------------------------------
