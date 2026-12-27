@@ -48,23 +48,20 @@
   .brand .mark .logo-spot{ width:100%; height:100%; }
   .brand .mark img{ width:100%; height:100%; object-fit:contain; }
   .brand .mark .mark-fallback{ font-family:'JetBrains Mono', monospace; font-size:9px; font-weight:700; color:#5B7080; letter-spacing:0.5px; }
-  /* Efek spotlight logo: cahaya menyapu dari kiri ke kanan, hanya di bentuk logo (mask = file logo).
-     Per logo diatur lewat --logo (file), --sorot-atas / --sorot-bawah (warna tepi cahaya), --batas (batas lambang dan huruf), --rasio (lebar/tinggi file). */
+  /* Efek spotlight tulisan PLN: cahaya putih gradasi biru, miring ke kanan, menyapu dari kiri ke kanan.
+     Hanya di huruf (mask = file logo); lambang petir di atas --batas tidak diberi efek. */
   .logo-spot{ position:relative; display:block; flex-shrink:0; }
   .logo-spot .sorot{
     position:absolute; inset:0; margin:auto; height:100%; aspect-ratio:var(--rasio); overflow:hidden; pointer-events:none;
     -webkit-mask:var(--logo) center/100% 100% no-repeat; mask:var(--logo) center/100% 100% no-repeat;
   }
-  .logo-spot .sorot::before, .logo-spot .sorot::after{
-    content:''; position:absolute; left:0; width:100%; transform:translateX(-110%);
-    background:linear-gradient(90deg, transparent 22%, var(--tepi) 40%, rgba(255,255,255,0.92) 48%, rgba(255,255,255,0.92) 52%, var(--tepi) 60%, transparent 78%);
-    animation:sorotLogo 3.6s ease-in-out infinite;
+  .logo-spot .sorot::after{
+    content:''; position:absolute; left:0; width:100%; top:var(--batas); bottom:-4px; transform:translateX(-95%) skewX(-25deg);
+    background:linear-gradient(90deg, transparent 20%, #7FD6FF 36%, #fff 46%, #fff 54%, #7FD6FF 64%, transparent 80%);
+    animation:sorotLogo 5s ease-in-out infinite;
   }
-  .logo-spot .sorot::before{ top:0; height:var(--batas); --tepi:var(--sorot-atas); }
-  .logo-spot .sorot::after{ top:var(--batas); bottom:0; --tepi:var(--sorot-bawah); }
-  /* PLN: tepi jingga agar terlihat di kotak kuning, tepi biru muda untuk huruf biru */
-  .logo-spot.pln{ --logo:url("logo_pln.png"); --rasio:7467/10913; --sorot-atas:rgba(255,150,0,0.7); --sorot-bawah:#9BE4FF; --batas:74%; }
-  @keyframes sorotLogo{ 0%{ transform:translateX(-110%); } 50%, 100%{ transform:translateX(110%); } }
+  .logo-spot.pln{ --logo:url("logo_pln.png"); --rasio:7467/10913; --batas:74%; }
+  @keyframes sorotLogo{ 0%{ transform:translateX(-95%) skewX(-25deg); } 64%, 100%{ transform:translateX(95%) skewX(-25deg); } }
   @media (prefers-reduced-motion: reduce){ .logo-spot .sorot{ display:none; } }
   .brand h1{ font-family:'Plus Jakarta Sans', sans-serif; font-weight:800; font-size:24px; letter-spacing:0.2px; }
   .brand p{ color:rgba(255,255,255,0.75); font-size:12.5px; margin-top:3px; }
